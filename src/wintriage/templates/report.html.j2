@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Windows Triage · {{ host }}</title>
+<style>
+:root{--bg:#0B1220;--panel:#121B2B;--line:#22314A;--text:#E6EDF3;--muted:#8B9BB0;--accent:#4FB3FF;--critical:#E5484D;--high:#F76B15;--medium:#F5A524;--low:#8B9BB0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,"Segoe UI",system-ui,sans-serif}
+main{max-width:1300px;margin:0 auto;padding:26px 22px}h1{font-size:26px;margin:0}h2{font-size:17px;margin:26px 0 10px}.muted{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px}.card .l{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.card .v{font-size:26px;font-weight:700}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line)}th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}td.m{font:12px/1.4 Consolas,"DejaVu Sans Mono",monospace}
+.sev{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;color:#111}
+.s-critical{background:var(--critical);color:#fff}.s-high{background:var(--high)}.s-medium{background:var(--medium)}.s-low{background:var(--low)}
+tr.r-critical td:first-child{box-shadow:inset 4px 0 var(--critical)}tr.r-high td:first-child{box-shadow:inset 4px 0 var(--high)}tr.r-medium td:first-child{box-shadow:inset 4px 0 var(--medium)}tr.r-low td:first-child{box-shadow:inset 4px 0 var(--low)}
+tr.quiet td{color:var(--muted)}
+.tag{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-right:4px;color:var(--accent)}
+code{font:12px Consolas,"DejaVu Sans Mono",monospace;background:#0d1626;padding:2px 6px;border-radius:5px}
+</style></head><body><main>
+<h1>Windows forensic triage · {{ host }}</h1>
+<div class="muted">wintriage v{{ version }} · {{ n_events }} artifact events from {{ sources|join(", ") }} · generated {{ generated }} · synthetic lab data</div>
+<div class="cards">
+ <div class="card"><div class="l">Findings</div><div class="v">{{ findings|length }}</div></div>
+ {% for s in ["critical","high","medium","low"] %}<div class="card"><div class="l">{{ s }}</div><div class="v">{{ counts[s] }}</div></div>{% endfor %}
+</div>
+<h2>Findings</h2>
+<table id="findings"><tr><th>Time (UTC)</th><th>Rule</th><th>Severity</th><th>Finding</th><th>ATT&amp;CK</th></tr>
+{% for f in findings %}<tr class="r-{{ f.severity }}"><td class="m" style="white-space:nowrap">{{ f.time.strftime("%Y-%m-%d %H:%M:%S") }}</td><td class="m" style="white-space:nowrap">{{ f.rule }}</td><td><span class="sev s-{{ f.severity }}">{{ f.severity|upper }}</span></td>
+<td><b>{{ f.title }}</b><br><span class="muted">{{ defang(f.detail) }}</span></td><td>{% for t in f.attack %}<span class="tag">{{ t }}</span>{% endfor %}</td></tr>{% endfor %}
+</table>
+<h2>Pivots for other hosts</h2>
+<div id="pivots">{% for s in pivots.sha1 %}<p>SHA1 <code>{{ s }}</code></p>{% endfor %}{% for p in pivots.paths %}<p>Path <code>{{ p }}</code></p>{% endfor %}{% for u in pivots.urls %}<p>URL <code>{{ u }}</code></p>{% endfor %}</div>
+<h2>Super-timeline</h2>
+<table id="timeline"><tr><th>Time (UTC)</th><th>Source</th><th>Event</th><th>Path / command</th><th>User</th></tr>
+{% for r in timeline %}<tr class="{% if r.severity %}r-{{ r.severity }}{% else %}quiet{% endif %}"><td class="m">{{ r.time }}</td><td>{{ r.source }}</td><td>{{ r.summary }}</td><td class="m">{{ r.path[:110] }}</td><td>{{ r.user }}</td></tr>{% endfor %}
+</table>
+</main></body></html>

@@ -1,0 +1,6 @@
+ProgramName,FileKeyLastWriteTimestamp,SHA1,IsOsComponent,FullPath,Name,FileExtension,LinkDate,ProductName,Size,Version,ProductVersion,BinaryType,IsPeFile,Description
+Unassociated,2026-12-03 09:18:07,9f2c1a7e44b0d3c5e6f7a8b9c0d1e2f3a4b5c6d7,False,c:\users\public\u.exe,u.exe,.exe,1992-06-19 22:22:17,,73802,,,pe32_i386,True,
+Google Chrome,2026-11-28 10:12:40,3b1f8a2c9d0e7f6a5b4c3d2e1f0a9b8c7d6e5f40,False,c:\program files\google\chrome\application\chrome.exe,chrome.exe,.exe,2026-11-20 03:11:05,google chrome,3172376,131.0.6778.86,131.0.6778.86,pe64_amd64,True,Google Chrome
+Microsoft Teams,2026-11-25 09:00:13,5c7d9e1f3a5b7c9d1e3f5a7b9c1d3e5f7a9b1c3d,False,c:\users\a.weber\appdata\local\microsoft\teams\current\teams.exe,teams.exe,.exe,2026-10-30 18:44:02,microsoft teams,141221672,1.7.00.13456,1.7.00.13456,pe64_amd64,True,Microsoft Teams
+Unassociated,2026-11-29 16:20:51,6d8e0f2a4b6c8d0e2f4a6b8c0d2e4f6a8b0c2d4e,False,c:\users\a.weber\downloads\zoominstallerfull.exe,zoominstallerfull.exe,.exe,2026-11-12 07:31:00,zoom,98123456,6.2.11.40450,6.2.11,pe32_i386,True,Zoom Installer
+Unassociated,2026-12-03 09:16:20,,True,c:\windows\system32\certutil.exe,certutil.exe,.exe,2024-02-11 01:40:11,microsoft® windows® operating system,1569792,10.0.22621.1,10.0.22621.1,pe64_amd64,True,CertUtil.exe
